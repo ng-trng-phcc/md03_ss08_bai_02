@@ -1,7 +1,9 @@
 package com.example.bookmanagement.models.services;
 
 import com.example.bookmanagement.models.dto.BookCreateDTO;
+import com.example.bookmanagement.models.dto.BookUpdateStockDTO;
 import com.example.bookmanagement.models.entities.Book;
+import com.example.bookmanagement.exceptions.ResourceNotFoundException;
 import com.example.bookmanagement.models.repositories.BookRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -55,6 +57,13 @@ public class BookService {
         book.setStock(dto.getStock());
         book.setCoverUrl(coverUrl);
 
+        return bookRepository.save(book);
+    }
+
+    public Book updateStock(Long id, BookUpdateStockDTO dto) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found with id: " + id));
+        book.setStock(dto.getStock());
         return bookRepository.save(book);
     }
 }
